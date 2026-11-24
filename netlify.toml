@@ -2,6 +2,12 @@
 [build]
   publish = "."
 
+# 디지털 명함 전용 주소: /card 로 들어오면 명함이 바로 펼쳐져요
+[[redirects]]
+  from = "/card"
+  to = "/#card"
+  status = 301
+
 # 기본 보안 헤더
 [[headers]]
   for = "/*"

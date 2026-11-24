@@ -220,16 +220,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const qrCanvas = cardDialog.querySelector('.bizcard-qr canvas');
   let qrDrawn = false;
 
-  cardFab.addEventListener('click', () => {
+  const openCard = () => {
     setGuide(false);
     if (!qrDrawn) {
       drawQR(qrCanvas.getContext('2d'), 0, 0, qrCanvas.width);
       qrDrawn = true;
     }
     cardStatus.textContent = '';
-    cardDialog.showModal();
-  });
+    if (!cardDialog.open) cardDialog.showModal();
+  };
+  cardFab.addEventListener('click', openCard);
   cardDialog.querySelector('.bizcard-close').addEventListener('click', () => cardDialog.close());
+  // 명함 전용 주소(/card → /#card)로 들어오면 명함을 바로 펼치고, 주소의 #card 는 지우기
+  const openCardFromHash = () => {
+    if (location.hash !== '#card') return;
+    history.replaceState(null, '', location.pathname + location.search);
+    openCard();
+  };
+  openCardFromHash();
+  window.addEventListener('hashchange', openCardFromHash);
   cardDialog.addEventListener('click', (e) => {
     if (e.target !== cardDialog) return;
     const r = cardDialog.getBoundingClientRect();
@@ -401,18 +410,18 @@ document.addEventListener('DOMContentLoaded', () => {
     showStatus('연락처 파일을 저장했어요. 파일을 열면 연락처에 추가돼요.');
   });
 
-  // 링크 공유 (휴대폰은 공유 창, PC는 주소 복사)
+  // 명함 링크 공유 (휴대폰은 공유 창, PC는 주소 복사)
   cardDialog.querySelector('.js-card-share').addEventListener('click', async () => {
-    const data = { title: '조재숙의 이혈테라피', text: `${card.org} ${card.title} ${card.name}`, url: card.url };
+    const data = { title: `${card.name} 디지털 명함`, text: `${card.org} ${card.title} ${card.name}`, url: card.cardUrl };
     try {
       if (navigator.share) {
         await navigator.share(data);
       } else {
-        await navigator.clipboard.writeText(card.url);
-        showStatus('홈페이지 주소를 복사했어요.');
+        await navigator.clipboard.writeText(card.cardUrl);
+        showStatus('명함 링크를 복사했어요.');
       }
     } catch (err) {
-      if (err && err.name !== 'AbortError') showStatus(`주소: ${card.url}`);
+      if (err && err.name !== 'AbortError') showStatus(`명함 링크: ${card.cardUrl}`);
     }
   });
 
