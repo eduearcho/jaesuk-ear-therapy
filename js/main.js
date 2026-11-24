@@ -173,6 +173,14 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollToSection(link.getAttribute('href'));
   });
 
+  // 영상이 화면에 보이는 동안 명함 버튼 숨기기 (영상 조작 버튼과 겹치지 않도록)
+  const videoFrame = document.querySelector('.video-frame');
+  if (videoFrame && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('video-in-view', entry.isIntersecting);
+    }, { threshold: 0.4 }).observe(videoFrame);
+  }
+
   // 10. 나의 디지털 명함
   const cardFab = document.querySelector('.card-fab');
   const cardDialog = document.getElementById('bizcard-dialog');
