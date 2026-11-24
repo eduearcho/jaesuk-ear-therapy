@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/qrcode.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -392,6 +393,51 @@
       <img src="images/avatar-chibi.jpg" width="240" height="240" alt="">
     </button>
   </div>
+
+  <!-- 10. 나의 디지털 명함 (오른쪽 아래 버튼 + 명함 창) -->
+  <button class="card-fab" type="button" aria-haspopup="dialog" aria-controls="bizcard-dialog">
+    <span class="card-fab-icon" aria-hidden="true">📇</span><span>나의 디지털 명함</span>
+  </button>
+  <dialog class="bizcard-dialog" id="bizcard-dialog" aria-labelledby="bizcard-name"
+          data-name="조재숙" data-org="국제이혈건강관리협회" data-title="협회장"
+          data-tel="010-7321-7861" data-user="eduear.cho" data-domain="gmail.com"
+          data-url="https://jaesuk-ear-therapy.netlify.app/"
+          data-blog="https://blog.naver.com/jaesuk68"
+          data-youtube="https://www.youtube.com/channel/UCQhZYj3Q_SDefjNGCWdPyHw">
+    <button class="bizcard-close" type="button" aria-label="명함 닫기">×</button>
+    <article class="bizcard">
+      <header class="bizcard-head">
+        <p class="bizcard-brand">조재숙의 이혈테라피</p>
+        <div class="bizcard-person">
+          <img src="images/card-photo.jpg" width="320" height="320" alt="조재숙 협회장 얼굴 사진">
+          <div>
+            <h2 id="bizcard-name">조재숙</h2>
+            <p class="bizcard-role">국제이혈건강관리협회 협회장</p>
+            <p class="bizcard-sub">귀통역사 · 이혈테라피 통합치유전문가</p>
+          </div>
+        </div>
+      </header>
+      <div class="bizcard-body">
+        <p class="bizcard-tagline">12년 현장 경험으로 차별화된<br>이혈테라피 강의 및 건강상담</p>
+        <ul class="bizcard-contacts">
+          <li><span aria-hidden="true">📞</span><a href="tel:010-7321-7861">010.7321.7861</a></li>
+          <li><span aria-hidden="true">✉️</span><a class="bizcard-email" href="#contact">이메일</a></li>
+          <li><span aria-hidden="true">📝</span><a href="https://blog.naver.com/jaesuk68" target="_blank" rel="noopener noreferrer">blog.naver.com/jaesuk68</a></li>
+          <li><span aria-hidden="true">▶️</span><a href="https://www.youtube.com/channel/UCQhZYj3Q_SDefjNGCWdPyHw" target="_blank" rel="noopener noreferrer">유튜브 · 조재숙의 이혈테라피</a></li>
+        </ul>
+        <div class="bizcard-qr">
+          <canvas width="240" height="240" role="img" aria-label="홈페이지로 연결되는 QR코드"></canvas>
+          <p><strong>QR코드를 찍으면<br>홈페이지로 연결돼요</strong><span>jaesuk-ear-therapy<wbr>.netlify.app</span></p>
+        </div>
+      </div>
+    </article>
+    <div class="bizcard-actions">
+      <button type="button" class="js-card-save">🖼️ 이미지 저장</button>
+      <button type="button" class="js-card-vcf">👤 연락처 저장</button>
+      <button type="button" class="js-card-share">🔗 링크 공유</button>
+    </div>
+    <p class="bizcard-status" role="status" aria-live="polite"></p>
+  </dialog>
 
   <!-- 9. 자세히 보기 설명 창 (아래 template 내용이 이 안에 들어가요) -->
   <dialog class="detail" id="detail-dialog">
