@@ -103,9 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape' && !guidePopup.hidden) { setGuide(false); guideBtn.focus(); }
   });
 
-  // 활동 사진은 한 장씩 나타나게 (목록 전체가 길어도 문제없도록)
-  document.querySelectorAll('.gallery-grid li').forEach((li) => li.classList.add('reveal'));
-
   // 8. 자세히 보기: data-detail 이 붙은 버튼을 누르면 같은 이름의 template 내용을 설명 창에 띄우기
   const dialog = document.getElementById('detail-dialog');
   const dialogBody = dialog.querySelector('.detail-body');
@@ -119,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dialog.setAttribute('aria-labelledby', 'detail-title');
     }
     setGuide(false);
-    dialog.classList.remove('is-photo');
+    dialog.classList.remove('is-photo', 'is-album');
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   };
@@ -127,10 +124,54 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => openDetail(btn.dataset.detail));
   });
 
-  // 사진을 설명 창에 크게 보여 주기 (tall: 세로로 긴 안내문은 잘리지 않게 스크롤)
-  const showPhoto = (src, alt, captionText, tall = false) => {
+  // 활동 사진: 분야별 앨범 (숨겨 둔 .gallery-grid 목록에서 사진을 가져와요)
+  const albumNames = {};
+  let albumScroll = 0;
+  document.querySelectorAll('.album-card').forEach((cardBtn) => {
+    const cat = cardBtn.dataset.album;
+    albumNames[cat] = cardBtn.querySelector('strong').textContent;
+    cardBtn.querySelector('.album-count').textContent =
+      document.querySelectorAll(`.gallery-grid li[data-cat="${cat}"]`).length;
+    cardBtn.addEventListener('click', () => openAlbum(cat));
+  });
+
+  const openAlbum = (cat, scrollTo = 0) => {
+    const items = document.querySelectorAll(`.gallery-grid li[data-cat="${cat}"] .gallery-item`);
+    const label = document.createElement('p');
+    label.className = 'detail-label';
+    label.textContent = '활동 사진';
+    const title = document.createElement('h3');
+    title.id = 'detail-title';
+    title.textContent = `${albumNames[cat]} · ${items.length}장`;
+    const grid = document.createElement('div');
+    grid.className = 'album-grid';
+    items.forEach((item) => {
+      const copy = item.cloneNode(true);
+      copy.dataset.from = cat;
+      grid.append(copy);
+    });
+    dialogBody.replaceChildren(label, title, grid);
+    dialog.setAttribute('aria-labelledby', 'detail-title');
+    dialog.classList.remove('is-photo');
+    dialog.classList.add('is-album');
+    setGuide(false);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = scrollTo;
+  };
+
+  // 사진을 설명 창에 크게 보여 주기 (앨범에서 왔으면 '앨범으로' 버튼)
+  const showPhoto = (src, alt, captionText, fromAlbum) => {
+    const nodes = [];
+    if (fromAlbum) {
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'detail-back';
+      back.dataset.album = fromAlbum;
+      back.textContent = `‹ ${albumNames[fromAlbum]} 앨범으로`;
+      nodes.push(back);
+    }
     const figure = document.createElement('figure');
-    figure.className = tall ? 'detail-photo is-tall' : 'detail-photo';
+    figure.className = 'detail-photo';
     const img = document.createElement('img');
     img.src = src;
     img.alt = alt;
@@ -138,32 +179,15 @@ document.addEventListener('DOMContentLoaded', () => {
     caption.id = 'detail-title';
     caption.textContent = captionText;
     figure.append(img, caption);
-    dialogBody.replaceChildren(figure);
+    nodes.push(figure);
+    dialogBody.replaceChildren(...nodes);
     dialog.setAttribute('aria-labelledby', 'detail-title');
+    dialog.classList.remove('is-album');
     dialog.classList.add('is-photo');
     setGuide(false);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   };
-
-  // 활동 사진: 카테고리 버튼으로 골라 보기
-  const filterBtns = document.querySelectorAll('.gallery-filters button');
-  const galleryItems = document.querySelectorAll('.gallery-grid li');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter;
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      galleryItems.forEach((li) => { li.hidden = cat !== 'all' && li.dataset.cat !== cat; });
-      document.querySelector('.gallery-grid').classList.toggle('is-filtered', cat !== 'all');
-    });
-  });
-
-  // 활동 사진: 누르면 설명 창에 크게 보여 주기
-  document.querySelectorAll('.gallery-item').forEach((item) => {
-    item.addEventListener('click', () => {
-      showPhoto(item.dataset.full, item.querySelector('img').alt, item.dataset.caption);
-    });
-  });
   dialog.querySelector('.detail-close').addEventListener('click', () => dialog.close());
   // 창 바깥(어두운 부분)을 누르면 닫기
   dialog.addEventListener('click', (e) => {
@@ -171,12 +195,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     if (e.target === dialog && outside) dialog.close();
   });
-  // 창 안의 버튼: 다른 설명(data-detail)·원본 이미지(data-photo)로 넘어가거나, "#섹션"이면 창을 닫고 이동
+  // 창 안의 버튼: 다른 설명·앨범 사진·앨범으로 돌아가기, "#섹션"이면 창을 닫고 이동
   dialogBody.addEventListener('click', (e) => {
     const next = e.target.closest('[data-detail]');
     if (next) { openDetail(next.dataset.detail); return; }
-    const photo = e.target.closest('[data-photo]');
-    if (photo) { showPhoto(photo.dataset.photo, photo.dataset.alt, photo.dataset.caption, true); return; }
+    const photo = e.target.closest('.gallery-item');
+    if (photo) {
+      albumScroll = dialog.scrollTop;
+      showPhoto(photo.dataset.full, photo.querySelector('img').alt, photo.dataset.caption, photo.dataset.from);
+      return;
+    }
+    const back = e.target.closest('[data-album]');
+    if (back) { openAlbum(back.dataset.album, albumScroll); return; }
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
     e.preventDefault();
@@ -454,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
   // 같은 줄의 카드는 살짝씩 시간차를 두고 등장
-  document.querySelectorAll('.stats, .cards, .contact-buttons, .career-grid').forEach((group) => {
+  document.querySelectorAll('.stats, .cards, .contact-buttons, .career-grid, .gallery-albums').forEach((group) => {
     group.querySelectorAll('.reveal').forEach((el, idx) => { el.style.transitionDelay = `${idx * 0.1}s`; });
   });
   revealItems.forEach((el) => observer.observe(el));

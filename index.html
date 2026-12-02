@@ -216,16 +216,28 @@
         <p class="lead reveal">강의실에서, 봉사 현장에서 귀로 건강을 나눕니다.</p>
 
         <!-- 카테고리 버튼: data-filter 값과 사진의 data-cat 값이 같으면 보여요 -->
-        <div class="gallery-filters reveal" role="group" aria-label="사진 분류">
-          <button type="button" data-filter="all" aria-pressed="true">전체</button>
-          <button type="button" data-filter="lecture" aria-pressed="false">강의·교육</button>
-          <button type="button" data-filter="volunteer" aria-pressed="false">봉사활동</button>
-          <button type="button" data-filter="schedule" aria-pressed="false">봉사 일정</button>
-          <button type="button" data-filter="profile" aria-pressed="false">프로필</button>
+        <!-- 분야별 앨범: 누르면 그 분야 사진만 창으로 열려요 (사진 수는 자동으로 세어요) -->
+        <div class="gallery-albums">
+          <button type="button" class="album-card reveal" data-album="lecture">
+            <img src="images/gallery/class-05-thumb.jpg" width="640" height="480" loading="lazy" decoding="async" alt="">
+            <span class="album-info"><strong>강의·교육</strong><span><span class="album-count"></span>장 · 사진 보기 ›</span></span>
+          </button>
+          <button type="button" class="album-card reveal" data-album="volunteer">
+            <img src="images/gallery/volunteer-booth-thumb.jpg" width="640" height="480" loading="lazy" decoding="async" alt="">
+            <span class="album-info"><strong>봉사활동</strong><span><span class="album-count"></span>장 · 사진 보기 ›</span></span>
+          </button>
+          <button type="button" class="album-card reveal" data-album="schedule">
+            <img class="top" src="images/gallery/schedule-04-thumb.jpg" width="640" height="959" loading="lazy" decoding="async" alt="">
+            <span class="album-info"><strong>봉사 일정</strong><span><span class="album-count"></span>장 · 사진 보기 ›</span></span>
+          </button>
+          <button type="button" class="album-card reveal" data-album="profile">
+            <img class="top" src="images/activity-1.jpg" width="1333" height="2000" loading="lazy" decoding="async" alt="">
+            <span class="album-info"><strong>프로필</strong><span><span class="album-count"></span>장 · 사진 보기 ›</span></span>
+          </button>
         </div>
 
-        <!-- 사진 목록: 누르면 크게 보여요 (data-full = 큰 사진, data-caption = 설명) -->
-        <ul class="gallery-grid">
+        <!-- 사진 목록 (화면에는 숨기고 앨범 창에서 사용): data-cat = 분야, data-full = 큰 사진, data-caption = 설명 -->
+        <ul class="gallery-grid" hidden>
           <!-- 강의·교육 -->
           <li data-cat="lecture"><button type="button" class="gallery-item" data-full="images/gallery/lecture-kepco.jpg" data-caption="2026 한전원자력연료 진로설계교육 · 귀마사지와 기석 부착 실습 특강">
             <img src="images/gallery/lecture-kepco-thumb.jpg" width="640" height="453" loading="lazy" decoding="async" alt="한전원자력연료 진로설계교육에서 귀 모형을 들고 강의하는 조재숙 협회장">
