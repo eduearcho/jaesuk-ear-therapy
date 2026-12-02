@@ -109,22 +109,42 @@ document.addEventListener('DOMContentLoaded', () => {
   // 8. 자세히 보기: data-detail 이 붙은 버튼을 누르면 같은 이름의 template 내용을 설명 창에 띄우기
   const dialog = document.getElementById('detail-dialog');
   const dialogBody = dialog.querySelector('.detail-body');
+  const openDetail = (id) => {
+    const tpl = document.getElementById(id);
+    if (!tpl) return;
+    dialogBody.replaceChildren(tpl.content.cloneNode(true));
+    const title = dialogBody.querySelector('h3');
+    if (title) {
+      title.id = 'detail-title';
+      dialog.setAttribute('aria-labelledby', 'detail-title');
+    }
+    setGuide(false);
+    dialog.classList.remove('is-photo');
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  };
   document.querySelectorAll('[data-detail]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tpl = document.getElementById(btn.dataset.detail);
-      if (!tpl) return;
-      dialogBody.replaceChildren(tpl.content.cloneNode(true));
-      const title = dialogBody.querySelector('h3');
-      if (title) {
-        title.id = 'detail-title';
-        dialog.setAttribute('aria-labelledby', 'detail-title');
-      }
-      setGuide(false);
-      dialog.classList.remove('is-photo');
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    });
+    btn.addEventListener('click', () => openDetail(btn.dataset.detail));
   });
+
+  // 사진을 설명 창에 크게 보여 주기 (tall: 세로로 긴 안내문은 잘리지 않게 스크롤)
+  const showPhoto = (src, alt, captionText, tall = false) => {
+    const figure = document.createElement('figure');
+    figure.className = tall ? 'detail-photo is-tall' : 'detail-photo';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt;
+    const caption = document.createElement('figcaption');
+    caption.id = 'detail-title';
+    caption.textContent = captionText;
+    figure.append(img, caption);
+    dialogBody.replaceChildren(figure);
+    dialog.setAttribute('aria-labelledby', 'detail-title');
+    dialog.classList.add('is-photo');
+    setGuide(false);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  };
 
   // 활동 사진: 카테고리 버튼으로 골라 보기
   const filterBtns = document.querySelectorAll('.gallery-filters button');
@@ -141,20 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 활동 사진: 누르면 설명 창에 크게 보여 주기
   document.querySelectorAll('.gallery-item').forEach((item) => {
     item.addEventListener('click', () => {
-      const figure = document.createElement('figure');
-      figure.className = 'detail-photo';
-      const img = document.createElement('img');
-      img.src = item.dataset.full;
-      img.alt = item.querySelector('img').alt;
-      const caption = document.createElement('figcaption');
-      caption.id = 'detail-title';
-      caption.textContent = item.dataset.caption;
-      figure.append(img, caption);
-      dialogBody.replaceChildren(figure);
-      dialog.setAttribute('aria-labelledby', 'detail-title');
-      dialog.classList.add('is-photo');
-      setGuide(false);
-      dialog.showModal();
+      showPhoto(item.dataset.full, item.querySelector('img').alt, item.dataset.caption);
     });
   });
   dialog.querySelector('.detail-close').addEventListener('click', () => dialog.close());
@@ -164,8 +171,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     if (e.target === dialog && outside) dialog.close();
   });
-  // 창 안의 "#섹션" 버튼은 창을 닫고 그 섹션으로 이동
+  // 창 안의 버튼: 다른 설명(data-detail)·원본 이미지(data-photo)로 넘어가거나, "#섹션"이면 창을 닫고 이동
   dialogBody.addEventListener('click', (e) => {
+    const next = e.target.closest('[data-detail]');
+    if (next) { openDetail(next.dataset.detail); return; }
+    const photo = e.target.closest('[data-photo]');
+    if (photo) { showPhoto(photo.dataset.photo, photo.dataset.alt, photo.dataset.caption, true); return; }
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
     e.preventDefault();

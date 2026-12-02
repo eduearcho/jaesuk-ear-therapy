@@ -571,6 +571,47 @@ html:has(.detail[open]) { overflow: hidden; }   /* 창이 열리면 뒤 페이�
 .detail-steps, .detail-values { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
 .detail-steps li, .detail-values li { padding: 12px 16px; border-radius: 12px; background: var(--bg-alt); }
 .detail-steps strong, .detail-values strong { display: block; color: var(--main); }
+/* 단계 카드 중 누를 수 있는 것 (입문 · 심화) */
+.detail-steps li:has(.step-link) { padding: 0; }
+.step-link {
+  display: block; width: 100%; padding: 12px 16px; border: 2px solid transparent; border-radius: 12px;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.step-link:hover { border-color: var(--sub); background: var(--white); }
+.step-more { display: block; margin-top: 4px; color: var(--sub); font-size: 0.88rem; font-weight: 700; }
+
+/* 과정 상세 */
+.detail-back {
+  margin: 0 0 10px; padding: 4px 0; border: 0; background: none;
+  color: var(--sub-dark); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+}
+.detail-back:hover { text-decoration: underline; }
+.course-info { display: grid; gap: 8px; margin: 0 0 8px; }
+.course-info div {
+  display: grid; grid-template-columns: 84px 1fr; gap: 10px;
+  padding: 10px 14px; border-radius: 12px; background: var(--bg);
+}
+.course-info dt { color: var(--main); font-weight: 700; font-size: 0.92rem; }
+.course-info dd { margin: 0; font-size: 0.95rem; }
+.course-goal { margin: 0 0 8px !important; font-weight: 500; }
+.course-plan { margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+.course-plan summary {
+  padding: 14px 16px; color: var(--main); font-weight: 700; cursor: pointer; list-style: none;
+}
+.course-plan summary::-webkit-details-marker { display: none; }
+.course-plan summary::after { content: " ▾"; color: var(--sub); }
+.course-plan[open] summary::after { content: " ▴"; }
+.course-plan ol { margin: 0; padding: 0 16px 14px; list-style: none; counter-reset: plan; }
+.course-plan li {
+  counter-increment: plan; display: grid; grid-template-columns: 34px 52px 1fr; gap: 6px;
+  padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.9rem;
+}
+.course-plan li::before { content: counter(plan) "회"; color: var(--sub); font-weight: 700; }
+.course-plan li b { color: var(--text-sub); font-weight: 500; }
+.course-note { font-size: 0.85rem; color: var(--text-sub); }
+.detail-photo.is-tall img { max-height: none; width: auto; max-width: 100%; margin: 0 auto; }   /* 원본 크기 이상 늘리지 않기 */
+
 .detail-certs { display: grid; gap: 10px; }
 .detail-certs > div { padding: 14px 16px; border-radius: 12px; background: var(--bg); border-left: 4px solid var(--sub); }
 .detail-certs h4 { margin: 0 0 6px; color: var(--main); }
@@ -715,6 +756,8 @@ html:has(.detail[open]) { overflow: hidden; }   /* 창이 열리면 뒤 페이�
   .detail { padding: 32px 20px 22px; }
   .detail-body h3 { font-size: 1.2rem; }
   .detail-book { grid-template-columns: 90px 1fr; gap: 14px; }
+  .course-info div { grid-template-columns: 1fr; gap: 2px; }
+  .course-plan li { grid-template-columns: 32px 44px 1fr; font-size: 0.86rem; }
   .detail-actions .btn { flex: 1 1 auto; }
   .contact-chibi { max-width: 160px; }
   .guide { right: 16px; bottom: 16px; }
