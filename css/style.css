@@ -324,6 +324,20 @@ h1, h2, h3 { margin: 0; line-height: 1.3; }
 .album-info strong { display: block; color: var(--main); font-size: 1.1rem; }
 .album-info > span { color: var(--sub); font-size: 0.9rem; font-weight: 700; }
 
+/* 최신 활동 카드: 맨 위 한 줄 전체, 사진 + 설명 가로 배치 */
+.album-card.is-latest {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+  border: 2px solid var(--point);
+}
+.album-card.is-latest img { height: 100%; aspect-ratio: 16 / 10; }
+.album-card.is-latest .album-info { padding: 28px 32px; }
+.album-card.is-latest strong { margin: 10px 0 8px; font-size: 1.45rem; line-height: 1.35; }
+.album-info .album-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: var(--point); color: var(--text); font-size: 0.82rem; letter-spacing: 0.04em;
+}
+.album-info .album-desc { display: block; margin-bottom: 14px; color: var(--text-sub); font-weight: 500; line-height: 1.6; }
+
 /* 앨범 창 안의 사진 목록 (가지런한 정사각 썸네일, 순서 그대로) */
 .detail.is-album { width: min(1000px, calc(100vw - 32px)); }
 .album-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
@@ -742,6 +756,10 @@ html:has(.detail[open]) { overflow: hidden; }   /* 창이 열리면 뒤 페이�
   .album-info strong { font-size: 1rem; }
   .album-info > span { font-size: 0.82rem; }
   .album-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .album-card.is-latest { grid-template-columns: 1fr; }
+  .album-card.is-latest .album-info { padding: 14px 14px 16px; }
+  .album-card.is-latest strong { font-size: 1.1rem; }
+  .album-info .album-desc { font-size: 0.85rem; }
   .gallery-item .cap { font-size: 0.8rem; }
   .contact-buttons { grid-template-columns: 1fr; gap: 12px; }
   .contact-btn {
