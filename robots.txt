@@ -1,0 +1,5 @@
+# 모든 검색엔진(구글·네이버 등)이 사이트를 읽어 갈 수 있어요
+User-agent: *
+Allow: /
+
+Sitemap: https://jaesuk-ear-therapy.netlify.app/sitemap.xml
