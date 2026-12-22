@@ -2,7 +2,7 @@
 
 12년 현장 경험으로 차별화된 이혈테라피 강의 및 건강상담
 
-- 사이트: https://jaesuk-ear-therapy.netlify.app
+- 사이트: https://eartherapist.com
 - 분위기: 힐링·치유 (숲 초록 + 호수 청록 + 햇살 골드 + 아침 크림)
 
 ## 폴더 구조

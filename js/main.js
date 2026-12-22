@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillText('홈페이지로 연결돼요', 154, 466);
     ctx.fillStyle = '#55635C';
     ctx.font = `400 11px ${FONT}`;
-    ctx.fillText('jaesuk-ear-therapy.netlify.app', 154, 490);
+    ctx.fillText('eartherapist.com', 154, 490);
 
     return new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
   };

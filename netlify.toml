@@ -2,6 +2,13 @@
 [build]
   publish = "."
 
+# 예전 주소(netlify.app)로 들어오면 새 주소 eartherapist.com 으로 넘겨줘요
+[[redirects]]
+  from = "https://jaesuk-ear-therapy.netlify.app/*"
+  to = "https://eartherapist.com/:splat"
+  status = 301
+  force = true
+
 # 디지털 명함 전용 주소: /card 로 들어오면 명함이 바로 펼쳐져요
 [[redirects]]
   from = "/card"
